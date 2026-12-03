@@ -1,0 +1,17 @@
+DEBUG tests/list_test.c:144:in main ----- RUNNING: ./tests/list_test
+DEBUG tests/list_test.c:132:in all_tests 
+----- test_create
+DEBUG tests/list_test.c:133:in all_tests 
+----- test_push_pop
+DEBUG tests/list_test.c:134:in all_tests 
+----- test_unshift
+DEBUG tests/list_test.c:135:in all_tests 
+----- test_copy
+DEBUG tests/list_test.c:136:in all_tests 
+----- test_divide_connect
+DEBUG tests/list_test.c:137:in all_tests 
+----- test_remove
+DEBUG tests/list_test.c:138:in all_tests 
+----- test_shift
+DEBUG tests/list_test.c:139:in all_tests 
+----- test_destroy
