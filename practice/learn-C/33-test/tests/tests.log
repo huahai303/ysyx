@@ -1,0 +1,5 @@
+DEBUG tests/list_test.c:89:in main ----- RUNNING: ./tests/list_test
+DEBUG tests/list_test.c:83:in all_tests 
+----- test_bubble_sort
+DEBUG tests/list_test.c:84:in all_tests 
+----- test_merge_sort

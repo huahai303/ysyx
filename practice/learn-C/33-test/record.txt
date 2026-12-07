@@ -1,0 +1,15 @@
+han@han-ubuntu:~/ysyx/ysyx-workbench/practice/learn-C/33-test$ cc -g -Wall -Wextra -Isrc tests/list_algos_bench.c build/lcthw.a -o tests/bench
+han@han-ubuntu:~/ysyx/ysyx-workbench/practice/learn-C/33-test$ ./tests/bench 
+Starting Performance Benchmark (N = 10000)...
+
+[Bubble Sort] Time taken: 0.494 seconds
+[Merge Sort]  Time taken: 0.013 seconds
+
+Conclusion: Merge Sort is 37.3 times faster than Bubble Sort!
+
+Starting Performance Benchmark (N = 20000)...
+
+[Bubble Sort] Time taken: 2.438 seconds
+[Merge Sort]  Time taken: 0.046 seconds
+
+Conclusion: Merge Sort is 52.6 times faster than Bubble Sort!
