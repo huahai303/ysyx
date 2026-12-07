@@ -23,6 +23,7 @@ List *create_random_list(int count) {
     return list;
 }
 
+
 // 释放链表及其内部所有由 malloc 分配的 value
 void destroy_int_list(List *list) {
     LIST_FOREACH(list, first, next, cur) {
@@ -75,11 +76,20 @@ int main() {
     } else {
         List_destroy(list_merge);
     }
+		
+		List *list_3 = List_create();
+		clock_t start_3 = clock();
+		for(int i = 0; i < N; i++)
+		{
+				int *val = malloc(sizeof(int));
+				*val = rand() % 100000;
+				List_insert_sorted(list_3, val, int_compare);
+		}
+		clock_t end_3 = clock();
+		double time_insert = (double)(end_3 - start_3) / CLOCKS_PER_SEC;
+		destroy_int_list(list_3);
+		printf("{Insert sort} Time taken: %.3f seconds\n",time_insert);
 
-    // 算一下速度差了多少倍
-    if (time_bubble > 0 && time_merge > 0) {
-        printf("Conclusion: Merge Sort is %.1f times faster than Bubble Sort!\n", time_bubble / time_merge);
-    }
 
     return 0;
 }

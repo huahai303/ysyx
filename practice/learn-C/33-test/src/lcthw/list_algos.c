@@ -112,4 +112,38 @@ void *List_merge_sort(List *words, List_compare cmp)
 		//List_destroy(left_sort);
 		return result;
 }
-
+void List_insert_sorted(List *list, void *value, List_compare cmp)
+{
+		if(list == NULL)
+		{
+				return;
+		}
+		if(list->count == 0 || cmp(value, list->first->value) < 0)
+		{
+				List_unshift(list, value);
+		}
+		else if(cmp(value, list->last->value) > 0)
+		{
+				List_push(list, value);
+		}
+		else if(cmp(value, list->first->value) > 0 && cmp(value, list->last->value) < 0)
+		{
+				ListNode *cur = list->first;
+				while(cur != NULL && cmp(value, cur->value) > 0)
+				{
+						cur = cur->next;
+				}
+				ListNode *node = calloc(1, sizeof(ListNode));
+				check_mem(node);
+				node->value = value;
+				node->prev = cur->prev;
+				node->next = cur;
+				if(cur->prev)
+						cur->prev->next = node;
+				cur->prev = node;
+				list->count++;
+		}
+		return;
+error:
+		return;
+}

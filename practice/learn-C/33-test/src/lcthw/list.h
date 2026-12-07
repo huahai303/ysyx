@@ -42,6 +42,8 @@ void *List_divide(List *list, int count);
 
 void *List_copy(List *list);
 
+
+
 #define LIST_FOREACH(L, S, M, V) ListNode *_node = NULL;\
     ListNode *V = NULL;\
     for(V = _node = L->S; _node != NULL; V = _node = _node->M)
