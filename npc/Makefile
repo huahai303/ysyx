@@ -1,5 +1,5 @@
-TOPNAME = light
-NXDC_FILES = constr/top.nxdc
+TOPNAME = encoder_83p
+NXDC_FILES = constr/encoder_83p.nxdc
 INC_PATH ?=
 
 VERILATOR = verilator
@@ -20,8 +20,8 @@ $(SRC_AUTO_BIND): $(NXDC_FILES)
 	python3 $(NVBOARD_HOME)/scripts/auto_pin_bind.py $^ $@
 
 # project source
-VSRCS = $(shell find $(abspath ./vsrc) -name "light.v")
-CSRCS = $(shell find $(abspath ./csrc) -name "*.c" -or -name "*.cc" -or -name "light.cpp")
+VSRCS = $(shell find $(abspath ./vsrc) -name "*.v")
+CSRCS = $(shell find $(abspath ./csrc) -name "*.c" -or -name "*.cc" -or -name "encoder_83p.cpp")
 CSRCS += $(SRC_AUTO_BIND)
 
 # rules for NVBoard
@@ -48,6 +48,10 @@ createwave: $(VSRCS) $(CSRCS)
 		--top-module $(TOPNAME) $^ \
 		$(addprefix -CFLAGS , $(CXXFLAGS)) $(addprefix -LDFLAGS , $(LDFLAGS)) \
 		--Mdir $(OBJ_DIR) --exe -o $(abspath $(BIN))
+
+check:
+	$(VERILATOR) --lint-only -Wall --top-module $(TOPNAME) $(VSRCS)
+
 clean:
 	rm -rf $(BUILD_DIR)
 
